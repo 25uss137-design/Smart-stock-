@@ -1,0 +1,6 @@
+{
+  "name": "Smart Stock & Inventory Management System",
+  "description": "Web-based smart stock and inventory management system for small shops with product tracking, automatic purchase/sale stock updates, low-stock alerts, supplier directory, and inventory reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

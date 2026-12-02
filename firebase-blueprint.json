@@ -1,0 +1,451 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "PII-free user account metadata and role classification for shop staff and admins.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Authentication user ID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Display name of the user or staff member."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "admin"],
+          "description": "Display role label synchronized by admin grants."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "disabled"],
+          "description": "Operational account status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when account was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when account was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "role", "status", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "User Private Info",
+      "description": "Isolated PII record containing user email address.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "Verified email address of the user."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of update."
+        }
+      },
+      "required": ["email", "updatedAt"]
+    },
+    "AdminGrant": {
+      "title": "Admin Grant",
+      "description": "Authoritative admin role grant keyed by user UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the promoted admin."
+        },
+        "grantedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the granting admin."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of admin grant."
+        }
+      },
+      "required": ["uid", "grantedBy", "createdAt"]
+    },
+    "ShopSettings": {
+      "title": "Shop Settings",
+      "description": "Storefront configuration including shop name, currency, and default reorder threshold.",
+      "type": "object",
+      "properties": {
+        "shopName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Business name of the shop."
+        },
+        "ownerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Primary shop owner name."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160,
+          "description": "Shop city or street address."
+        },
+        "currencySymbol": {
+          "type": "string",
+          "enum": ["₹", "$", "€", "£"],
+          "description": "Currency symbol used across prices and reports."
+        },
+        "defaultReorderLevel": {
+          "type": "integer",
+          "description": "Default minimum stock threshold for new products."
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Admin UID that last updated settings."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of update."
+        }
+      },
+      "required": [
+        "shopName",
+        "ownerName",
+        "location",
+        "currencySymbol",
+        "defaultReorderLevel",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Wholesale vendor providing stock to the shop.",
+      "type": "object",
+      "properties": {
+        "shopId": {
+          "type": "string",
+          "enum": ["main"],
+          "description": "Scope identifier for the shop."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Supplier business name."
+        },
+        "contactPerson": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Primary contact representative."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40,
+          "description": "Supplier phone number."
+        },
+        "email": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 254,
+          "description": "Supplier email address."
+        },
+        "address": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240,
+          "description": "Supplier business address."
+        },
+        "leadTimeDays": {
+          "type": "integer",
+          "description": "Average delivery lead time in days."
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Admin UID that created the supplier."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "shopId",
+        "name",
+        "contactPerson",
+        "phone",
+        "email",
+        "address",
+        "leadTimeDays",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Inventory item tracked in the shop catalog.",
+      "type": "object",
+      "properties": {
+        "shopId": {
+          "type": "string",
+          "enum": ["main"],
+          "description": "Scope identifier for the shop."
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Stock keeping unit identifier."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "description": "Product name."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Product category name."
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30,
+          "description": "Unit of measure (e.g. packs, bottles, kg)."
+        },
+        "costPrice": {
+          "type": "number",
+          "description": "Purchase cost per unit."
+        },
+        "sellingPrice": {
+          "type": "number",
+          "description": "Retail selling price per unit."
+        },
+        "quantity": {
+          "type": "integer",
+          "description": "Current stock quantity on hand."
+        },
+        "reorderLevel": {
+          "type": "integer",
+          "description": "Low-stock alert threshold."
+        },
+        "supplierId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128,
+          "description": "Linked supplier document ID or empty string."
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Admin UID that created the product."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "shopId",
+        "sku",
+        "name",
+        "category",
+        "unit",
+        "costPrice",
+        "sellingPrice",
+        "quantity",
+        "reorderLevel",
+        "supplierId",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StockTransaction": {
+      "title": "Stock Transaction",
+      "description": "Immutable ledger entry recording a stock purchase or sale.",
+      "type": "object",
+      "properties": {
+        "shopId": {
+          "type": "string",
+          "enum": ["main"],
+          "description": "Scope identifier for the shop."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["sale", "purchase"],
+          "description": "Transaction direction."
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Target product document ID."
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "description": "Product name snapshot."
+        },
+        "productSku": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Product SKU snapshot."
+        },
+        "quantity": {
+          "type": "integer",
+          "description": "Positive number of units moved."
+        },
+        "unitPrice": {
+          "type": "number",
+          "description": "Unit price at transaction time."
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "Total transaction value."
+        },
+        "previousStock": {
+          "type": "integer",
+          "description": "Stock balance prior to transaction."
+        },
+        "newStock": {
+          "type": "integer",
+          "description": "Stock balance after transaction."
+        },
+        "partyName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Customer or supplier name."
+        },
+        "referenceNo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Invoice or Purchase Order reference."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240,
+          "description": "Optional note."
+        },
+        "recordedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of staff member or admin who recorded the entry."
+        },
+        "recordedByName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Display name of staff member or admin."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of transaction."
+        }
+      },
+      "required": [
+        "shopId",
+        "type",
+        "productId",
+        "productName",
+        "productSku",
+        "quantity",
+        "unitPrice",
+        "totalAmount",
+        "previousStock",
+        "newStock",
+        "partyName",
+        "referenceNo",
+        "note",
+        "recordedBy",
+        "recordedByName",
+        "timestamp"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "PII-free user profile directory for authenticated staff and admins."
+    },
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private PII document storing verified user email."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminGrant" },
+      "description": "Authoritative admin membership grants."
+    },
+    "/shops/{shopId}": {
+      "schema": { "$ref": "#/entities/ShopSettings" },
+      "description": "Shop profile and default configuration (doc ID: main)."
+    },
+    "/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Supplier" },
+      "description": "Wholesale suppliers linked to shop inventory."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Shop product catalog and stock quantities."
+    },
+    "/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/StockTransaction" },
+      "description": "Immutable stock purchase and sale audit ledger."
+    }
+  }
+}
